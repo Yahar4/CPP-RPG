@@ -15,7 +15,7 @@ private:
 
 public:
     NotEnoughManaException(int n, int a) 
-        : GameException("Недостаточно маны: необходимо" + std::to_string(needed) + " доступно: " + std::to_string(available)), 
+        : GameException("Недостаточно маны: необходимо" + std::to_string(n) + " доступно: " + std::to_string(a)), 
         needed(n), available(a) {}
 
     int getNeeded() const noexcept {
@@ -36,7 +36,7 @@ private:
     std::string name;
 
 public:
-    DeadCharacterException(std::string n) : GameException("Персонаж: " + name + " мертв"), name(n) {}
+    DeadCharacterException(std::string n) : GameException("Персонаж: " + n + " мертв"), name(n) {}
 
     const std::string& getName() const noexcept {
         return name;
@@ -48,7 +48,7 @@ private:
     size_t index;
 
 public:
-    InvalidIndexException(size_t idx) : GameException("Неправильный индекс: " + std::to_string(index)), index(idx){}  
+    InvalidIndexException(size_t idx) : GameException("Неправильный индекс: " + std::to_string(idx)), index(idx){}  
 
     size_t getIndex() const noexcept {
         return index;

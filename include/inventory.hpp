@@ -13,7 +13,7 @@ public:
 
     Inventory& operator+=(std::unique_ptr<Item> item);
     Item&       operator[](size_t i);
-    const Item& operator[](size_t i) const;
+    const Item&       operator[](size_t i) const;
     std::unique_ptr<Item> takeAt(size_t i);
 
     size_t getSize()     const { return items.size(); }
