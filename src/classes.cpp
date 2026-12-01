@@ -15,7 +15,7 @@ int Warrior::specialAttack(Character& target) {
     return dmg;
 }
 
-Mage::Mage(std::string name) : Character(std::move(name), 150, 30, 18, 12) {}
+Mage::Mage(std::string name) : Character(std::move(name), 90, 100, 10, 6) {}
 
 std::string Mage::getClassName()   const { return "Mage"; }
 int Mage::getSpecialCost() const { return 10; }
@@ -29,7 +29,7 @@ int Mage::specialAttack(Character& target) {
     return dmg;
 }
 
-Rogue::Rogue(std::string name) : Character(std::move(name), 150, 30, 18, 12) {}
+Rogue::Rogue(std::string name) : Character(std::move(name), 110, 50, 14, 8) {}
 
 std::string Rogue::getClassName()   const { return "Rogue"; }
 int Rogue::getSpecialCost() const { return 10; }
