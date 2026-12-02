@@ -2,6 +2,7 @@
 
 #include <random>
 
+// singleton random number generator
 inline std::mt19937& rng() {
     static std::mt19937 engine(std::random_device{}());
     return engine;

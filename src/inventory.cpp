@@ -4,8 +4,10 @@
 Inventory::Inventory(size_t cap) : capacity(cap) {}
 
 Inventory& Inventory::operator+=(std::unique_ptr<Item> item) {
-    if (items.size() >= capacity)
+    if (items.size() >= capacity) {
         throw InventoryFullException();
+    }
+
     items.push_back(std::move(item));
     return *this;
 }
@@ -17,6 +19,7 @@ Item& Inventory::operator[](size_t i) {
 
     return *items[i];
 }
+
 const Item& Inventory::operator[](size_t i) const {
     if (i >= items.size()) {
         throw InvalidIndexException(i);

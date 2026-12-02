@@ -61,11 +61,12 @@ void Character::equipFromInventory(size_t idx) {
     }
 
     auto item = inventory.takeAt(idx);
-if (w != nullptr) {
+
+    if (w != nullptr) {
         if (weapon) inventory += std::move(weapon);
         weapon.reset(static_cast<Weapon*>(item.release()));
     } else {
-        if (armor)  inventory += std::move(armor);
+        if (armor) inventory += std::move(armor);
         armor.reset(static_cast<Armor*>(item.release()));
     }
 }

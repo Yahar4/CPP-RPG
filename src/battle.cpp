@@ -18,6 +18,7 @@ void Battle::takeTurn(Character& c, Character& target) {
         } catch (const NotEnoughManaException& e) {
             log("Not enough mana (" + std::to_string(e.getAvailable())
                 + "/" + std::to_string(e.getNeeded()) + ")");
+
             int dmg = c.basicAttack(target);
             log(c.getName() + " basic attack -> " + std::to_string(dmg));
         }
@@ -67,7 +68,10 @@ Character* Battle::fight(Character& a, Character& b) {
 
     Character* winner = a.isAlive() ? &a : &b;
     Character* loser  = a.isAlive() ? &b : &a;
+
     std::cout << "\n*** " << winner->getName() << " wins! ***\n";
+
     winner->gainExp(loser->getLevel() * 50);
+
     return winner;
 }

@@ -3,7 +3,7 @@
 
 Warrior::Warrior(std::string name) : Character(std::move(name), 150, 30, 18, 12) {}
 
-std::string Warrior::getClassName()   const { return "Warrior"; }
+std::string Warrior::getClassName() const { return "Warrior"; }
 int Warrior::getSpecialCost() const { return 10; }
 
 int Warrior::specialAttack(Character& target) {
@@ -17,7 +17,7 @@ int Warrior::specialAttack(Character& target) {
 
 Mage::Mage(std::string name) : Character(std::move(name), 90, 100, 10, 6) {}
 
-std::string Mage::getClassName()   const { return "Mage"; }
+std::string Mage::getClassName() const { return "Mage"; }
 int Mage::getSpecialCost() const { return 10; }
 
 int Mage::specialAttack(Character& target) {
@@ -31,7 +31,7 @@ int Mage::specialAttack(Character& target) {
 
 Rogue::Rogue(std::string name) : Character(std::move(name), 110, 50, 14, 8) {}
 
-std::string Rogue::getClassName()   const { return "Rogue"; }
+std::string Rogue::getClassName() const { return "Rogue"; }
 int Rogue::getSpecialCost() const { return 10; }
 
 int Rogue::specialAttack(Character& target) {
